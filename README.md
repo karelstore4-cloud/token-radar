@@ -46,6 +46,11 @@ filterable board (search, category, chain, watchlist-only), a detail
 view per protocol showing the value's arithmetic and the farm plan, and
 the model stated up front.
 
+## On make.fun
+
+[![Live rank on make.fun](https://make.fun/badge/token-radar-01/karelstore4-cloud/token-radar/rank.svg)](https://make.fun/bounty/token-radar-01)
+[![Live reward on make.fun](https://make.fun/badge/token-radar-01/karelstore4-cloud/token-radar/reward.svg)](https://make.fun/bounty/token-radar-01)
+
 ## License
 
 MIT - see LICENSE.
