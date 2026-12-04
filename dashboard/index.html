@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Launch Radar</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="brand">
+    <div class="sweep" aria-hidden="true"></div>
+    <div>
+      <h1>Token Launch Radar</h1>
+      <p class="tagline">Every protocol that still records no token, ranked by what its launch would be worth - and how to farm it before it lands.</p>
+    </div>
+  </div>
+  <div class="stats" id="stats"></div>
+  <p class="source" id="source"></p>
+</header>
+
+<section class="model-note">
+  <h2>How the radar values a launch</h2>
+  <p>Protocols whose token already trades tell us what the market pays per dollar of TVL in each category. A pre-token protocol's implied value is its TVL times the median market-cap/TVL of its traded peers in the same category, adjusted for momentum (its seven-day TVL change) and seasoning (how long it has run with no token). Wrapped, staked and bridged products of tokens that already trade are excluded, as are versioned re-releases and exchanges' own products. The board is the model's claim from the snapshot's own figures - no protocol is named in the model, and nothing here predicts whether or when a token is issued.</p>
+</section>
+
+<section class="controls">
+  <label class="ctl grow">Search
+    <input id="q" type="search" placeholder="Protocol name or slug">
+  </label>
+  <label class="ctl">Category
+    <select id="f-category"><option value="">All categories</option></select>
+  </label>
+  <label class="ctl">Chain
+    <select id="f-chain"><option value="">All chains</option></select>
+  </label>
+  <label class="ctl">Sort by
+    <select id="f-sort">
+      <option value="rank">Implied value</option>
+      <option value="tvl">TVL</option>
+      <option value="change">7d change</option>
+      <option value="seasoning">Seasoning</option>
+    </select>
+  </label>
+  <label class="ctl check">
+    <input id="f-watch" type="checkbox"> Watchlist only
+  </label>
+  <span class="count" id="count"></span>
+</section>
+
+<main>
+  <table class="board">
+    <thead>
+      <tr>
+        <th class="num">#</th>
+        <th>Protocol</th>
+        <th>Chains</th>
+        <th class="num">TVL</th>
+        <th class="num">7d</th>
+        <th class="num">Peer x</th>
+        <th class="num">Implied value</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <p class="empty" id="empty" hidden>No protocol matches those filters. Loosen one and sweep again.</p>
+</main>
+
+<aside class="detail" id="detail" hidden>
+  <button class="close" id="close" aria-label="Close detail">x</button>
+  <div id="detail-body"></div>
+</aside>
+
+<footer>
+  <p>Implied values are this radar's own model output from the sealed DefiLlama snapshot named above. A protocol "records no token" in that snapshot; that is a statement about the record, not a promise about the future. Farm plans are starting points - costs move, programs change, and nothing here is financial advice.</p>
+</footer>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
